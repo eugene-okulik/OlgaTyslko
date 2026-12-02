@@ -3,7 +3,6 @@ import requests
 
 def get_all_object():
     response = requests.get('http://objapi.course.qa-practice.com/object')
-    # print(response.json()['data'][2])
     print(response.json())
 
 
@@ -87,7 +86,6 @@ def patch_a_name():
     assert response.status_code == 200, 'Status code is incorrect'
     assert obj_data["name"] == "Test object 4", 'Name is incorrect'
     assert obj_data['data'] == {'color': 'blue', 'size': 'medium'}, 'Data is incorrect'
-    # assert obj_data['id'] == user_id, 'id is incorrect'#Bug: in Put/Patch requests, id value is returned as str
     clear(user_id)
 
 
@@ -106,7 +104,6 @@ def patch_data():
     assert response.status_code == 200, 'Status code is incorrect'
     assert obj_data["name"] == "Test object 1", 'Name is incorrect'
     assert obj_data['data'] == {'color': 'grey', 'size': 'large'}, 'Data is incorrect'
-    # assert obj_data['id'] == user_id, 'id is incorrect'#Bug: in Put/Patch requests, id value is returned as str
     clear(user_id)
 
 
