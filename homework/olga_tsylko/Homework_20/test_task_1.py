@@ -61,8 +61,7 @@ def test_get_one_object(new_object_id):
         "name": "new Test",
         "data": {'color': 'red', 'size': 'small'}
     }
-]
-                         )
+])
 def test_post_an_object(body, delete_after_test):
     headers = {'Content-Type': 'application/json'}
     response = requests.post(
