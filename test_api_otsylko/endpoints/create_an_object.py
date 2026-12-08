@@ -13,7 +13,10 @@ class CreateObject(BaseEndpoint):
             json=payload,
             headers=headers
         )
-        self.json = self.response.json()
+        try:
+            self.json = self.response.json()
+        except requests.exceptions.JSONDecodeError:
+            self.json = None
 
         return self.response
 

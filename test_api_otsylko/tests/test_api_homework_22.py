@@ -41,12 +41,11 @@ def test_post_an_object(create_object_endpoint, data, delete_after_test):
 
 @allure.feature('Manipulation of Objects')
 @allure.story('Post an object')
-@allure.title('Создание обьектов')
+@allure.title('Создание объекта с невалидными данными')
 @pytest.mark.parametrize('data', NEGATIVE_DATA)
 def test_post_with_negative_data(create_object_endpoint, data):
     create_object_endpoint.new_object_item(payload=data)
-    # create_object_endpoint.check_bad_request()
-    create_object_endpoint.check_response_body_name(data['name'])
+    create_object_endpoint.check_bad_request()
 
 
 @allure.feature('Objects')
