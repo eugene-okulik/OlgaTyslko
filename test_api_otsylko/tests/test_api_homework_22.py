@@ -26,13 +26,13 @@ NEGATIVE_DATA = [
 
 @allure.feature('Manipulation of Objects')
 @allure.story('Post an object')
-@allure.title('Создание обьектов')
+@allure.title('Создание объектов')
 @pytest.mark.medium
 @pytest.mark.parametrize('data', TEST_DATA)
 def test_post_an_object(create_object_endpoint, data, delete_after_test):
     create_object_endpoint.new_object_item(payload=data)
-    if 'id' in data:
-        delete_after_test.append(data['id'])
+    if 'id' in create_object_endpoint.json:
+        delete_after_test.append(create_object_endpoint.json['id'])
     create_object_endpoint.check_response_status_is_200()
     create_object_endpoint.check_response_data_id_correct()
     create_object_endpoint.check_response_body_data(data['data'])
@@ -50,7 +50,7 @@ def test_post_with_negative_data(create_object_endpoint, data):
 
 @allure.feature('Objects')
 @allure.story('Put an object')
-@allure.title('Измение обьектов')
+@allure.title('Изменение объектов')
 @pytest.mark.critical
 def test_put_an_object(update_object_endpoint, new_object_id):
     payload = {
@@ -65,7 +65,7 @@ def test_put_an_object(update_object_endpoint, new_object_id):
 
 @allure.feature('Objects')
 @allure.story('Patch object name')
-@allure.title('Частичное измение имени обьекта')
+@allure.title('Частичное изменение имени объекта')
 def test_patch_an_object_name(partial_update_endpoint, new_object_id):
     payload = {
         "name": "Test object 4"
@@ -77,7 +77,7 @@ def test_patch_an_object_name(partial_update_endpoint, new_object_id):
 
 @allure.feature('Objects')
 @allure.story('Patch object data')
-@allure.title('Частичное измение данных обьекта')
+@allure.title('Частичное изменение данных объекта')
 def test_patch_an_object_data(partial_update_endpoint, new_object_id):
     payload = {
         "data": {'color': 'grey', 'size': 'large'}
@@ -89,7 +89,7 @@ def test_patch_an_object_data(partial_update_endpoint, new_object_id):
 
 @allure.feature('Objects')
 @allure.story('Delete an object')
-@allure.title('Удаление обьектов')
+@allure.title('Удаление объектов')
 @pytest.mark.critical
 def test_delete_an_object(delete_endpoint, new_object_id):
     delete_endpoint.delete_object(new_object_id)
@@ -100,7 +100,7 @@ def test_delete_an_object(delete_endpoint, new_object_id):
 
 @allure.feature('Objects')
 @allure.story('Get an object')
-@allure.title('Получение обьекта')
+@allure.title('Получение объекта')
 @pytest.mark.medium
 def test_get_an_object(get_object_endpoint, new_object_id):
     get_object_endpoint.get_object(new_object_id)
