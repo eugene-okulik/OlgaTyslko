@@ -1,12 +1,9 @@
 import pytest
-import requests
 from test_api_otsylko.endpoints.create_an_object import CreateObject
 from test_api_otsylko.endpoints.delete_an_object import DeleteObject
 from test_api_otsylko.endpoints.get_an_object import GetObject
 from test_api_otsylko.endpoints.update_an_object import UpdateObject
 from test_api_otsylko.endpoints.partly_update_an_object import PartlyUpdateObject
-
-base_url = 'http://objapi.course.qa-practice.com/object'
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -62,8 +59,8 @@ def new_object_id(create_object_endpoint, delete_endpoint):
 
 
 @pytest.fixture()
-def delete_after_test():
+def delete_after_test(delete_endpoint):
     created_ids = []
     yield created_ids
     for object_id in created_ids:
-        requests.delete(f'{base_url}/{object_id}')
+        delete_endpoint.delete_object(object_id)

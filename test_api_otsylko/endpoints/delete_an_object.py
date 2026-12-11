@@ -13,7 +13,6 @@ class DeleteObject(BaseEndpoint):
             f'{self.url}/{object_id}',
             headers=headers
         )
-        # self.json = self.response.json()
 
         return self.response
 
