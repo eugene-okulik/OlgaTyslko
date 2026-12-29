@@ -11,7 +11,6 @@ def test_product_page_elements(product_page):
     product_page.check_product_price('280.00')
 
 
-
 @allure.feature('Product page')
 @allure.story('Product can be added to the cart')
 @allure.title('Validation that product can be added to the cart')
