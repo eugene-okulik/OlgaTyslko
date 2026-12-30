@@ -1,0 +1,8 @@
+cart_page_header_loc = ('.mb-4')
+cart_page_empty_loc = ('.alert-info')
+cart_product_title_loc = ('.d-inline')
+cart_product_price_loc = ('[name="website_sale_cart_line_price"] .oe_currency_value')
+cart_add_qty_loc = ('.js_add_cart_json .fa-plus')
+product_qty_input_loc = ('input.js_quantity')
+cart_minus_qty_loc = ('.js_add_cart_json .fa-minus')
+remove_product_loc = ('a.js_delete_product')
